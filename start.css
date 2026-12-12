@@ -1,0 +1,148 @@
+/* Arkusz strony głównej, wspólny dla wersji polskiej (index.html) i angielskiej (en/index.html). Tokeny palety tu są
+   źródłem prawdy: depesza.css podstron musi mieć te same wartości (pilnuje narzedzia/sprawdz.mjs). */
+/* Styl „Depesza” (dyplomatyczny): reguły z faktury/web/statyczne/styl.css @ 8e310d5 przez kodowniki/style
+   (dyplomatyczny/przyklady/raport.html). Jasna paleta z faktur, nocna „popiół i sadza”
+   z kodowniki/style (dyplomatyczny/README.md, „Motyw ciemny”, decyzja 2026-10-26): te same tokeny i role.
+   Dane tylko atramentem; złoto na linie, ramki, ozdobniki i pogrubione etykiety ≥ 11 px. */
+@font-face { font-family: "Cormorant Garamond"; src: url("fonty/CormorantGaramond-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Charis SIL"; src: url("fonty/CharisSIL-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Charis SIL"; src: url("fonty/CharisSIL-Italic.ttf") format("truetype"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Charis SIL"; src: url("fonty/CharisSIL-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Noto Sans"; src: url("fonty/NotoSans-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --papier: #EEF0F4; --arkusz: #FFFFFF; --atrament: #161E33; --atrament-2: #47516A; --atrament-3: #757E93;
+  --linia: #DCE0E8; --zloto: #9A7428; --zloto-tlo: #F4ECD8; --lak: #8C1D2B; --granat: #1E2F5C; --granat-tlo: #E8ECF5;
+  --cien: rgba(22, 30, 51, .1); --blask: rgba(154, 116, 40, .45);
+  --kroj-tytul: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif;
+  --kroj-tekst: "Charis SIL", "Palatino Linotype", Palatino, Georgia, serif;
+  --kroj-etykieta: "Noto Sans", "Segoe UI", Arial, sans-serif;
+  --ruch: cubic-bezier(.2, .7, .2, 1);
+}
+/* Depesza nocą („popiół i sadza”): wybrana przyciskiem albo ustawieniem systemu (gdy nikt nie wybrał jasnej). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --papier: #1F1E1D; --arkusz: #2A2928; --atrament: #D3D0CB; --atrament-2: #ABA7A0; --atrament-3: #96928C;
+  --linia: #3B3A38; --zloto: #B39C72; --zloto-tlo: #33302A; --lak: #C4847E; --granat: #A8B0BA; --granat-tlo: #33353A;
+  --cien: rgba(0, 0, 0, .35); --blask: rgba(179, 156, 114, .4);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --papier: #1F1E1D; --arkusz: #2A2928; --atrament: #D3D0CB; --atrament-2: #ABA7A0; --atrament-3: #96928C;
+    --linia: #3B3A38; --zloto: #B39C72; --zloto-tlo: #33302A; --lak: #C4847E; --granat: #A8B0BA; --granat-tlo: #33353A;
+    --cien: rgba(0, 0, 0, .35); --blask: rgba(179, 156, 114, .4);
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--papier); color: var(--atrament); font: 16px/1.45 var(--kroj-tekst); }
+a { color: var(--granat); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--granat); outline-offset: 2px; }
+.pasek { display: flex; align-items: center; gap: .6rem; padding: .6rem 1rem; background: var(--arkusz); border-bottom: 1px solid var(--zloto); }
+.pasek .znak { width: 28px; height: 28px; flex: none; }
+.pasek .nazwa { flex: 1; font: 500 1.35rem var(--kroj-tytul); color: var(--atrament); text-decoration: none; }
+.pasek nav a { font: 600 .72rem var(--kroj-etykieta); letter-spacing: .12em; text-transform: uppercase; color: var(--granat); text-decoration: none; margin-left: 1rem; }
+main { max-width: 62rem; margin: 1rem auto; padding: 1.2rem 1.4rem; background: var(--arkusz); box-shadow: 0 1px 3px var(--cien); }
+.brew { font: 600 .7rem var(--kroj-etykieta); letter-spacing: .2em; text-transform: uppercase; color: var(--zloto); margin: 0; }
+h1 { font: 500 2rem/1.1 var(--kroj-tytul); font-variant-numeric: lining-nums; margin: .1rem 0 .9rem; }
+h2 { font: 500 1.4rem var(--kroj-tytul); margin: 1.4rem 0 .5rem; }
+small { color: var(--atrament-2); }
+code { font: .88em ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+.depesza { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: .4rem 0 1rem; }
+.depesza dt { font: 600 .68rem var(--kroj-etykieta); letter-spacing: .12em; text-transform: uppercase; color: var(--atrament-3); padding-top: .2rem; }
+.depesza dd { margin: 0; }
+.do-zaplaty { display: flex; justify-content: space-between; align-items: baseline; background: var(--zloto-tlo); border-top: 1px solid var(--zloto); border-bottom: 1px solid var(--zloto); padding: .5rem .7rem; margin: 1rem 0; }
+.do-zaplaty span { font: 600 .7rem var(--kroj-etykieta); letter-spacing: .14em; text-transform: uppercase; color: var(--atrament-2); }
+.do-zaplaty b { font: 600 1.6rem var(--kroj-tytul); color: var(--atrament);  font-variant-numeric: lining-nums; }
+.podsumowanie { font-size: .95rem; color: var(--atrament-2); margin: .4rem 0 .8rem; }
+button { display: inline-flex; align-items: center; height: 2.2rem; padding: 0 .95rem; font: 600 .72rem var(--kroj-etykieta); letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--granat); border-radius: 2px; background: var(--arkusz); color: var(--granat); text-decoration: none; cursor: pointer; white-space: nowrap; }
+button { transition: background-color .15s, color .15s, transform .08s; }
+button:active { transform: translateY(1px); }
+
+/* Strona startowa: nagłówek arkusza jak w PDF faktury (pieczęć po lewej, złota linia pod spodem). */
+.naglowek { display: flex; gap: 1.4rem; align-items: center; border-bottom: 1px solid var(--zloto); padding: .4rem 0 1.1rem; margin-bottom: 1rem; }
+.pieczec { flex: none; width: 132px; height: 132px; background: var(--zloto);
+  -webkit-mask: url("pieczec.svg") center / contain no-repeat; mask: url("pieczec.svg") center / contain no-repeat; }
+.znak { background: var(--zloto); -webkit-mask: url("znak.svg") center / contain no-repeat; mask: url("znak.svg") center / contain no-repeat; }
+.naglowek h1 { font-size: 2.6rem; margin: .15rem 0 .5rem; }
+.wstep { font-size: 1.1rem; margin: 0; max-width: 40rem; }
+.uslugi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 2rem; }
+.uslugi section { border-top: 1px solid var(--linia); padding-top: .6rem; }
+h3 { font: 500 1.25rem/1.2 var(--kroj-tytul); margin: .2rem 0 .35rem; }
+.uslugi p { margin: 0 0 .8rem; }
+.do-zaplaty b a { color: var(--granat); text-decoration: none; }
+.do-zaplaty b a:hover { text-decoration: underline; }
+/* Karta projektu na całą szerokość siatki. */
+.uslugi .szeroka { grid-column: 1 / -1; }
+/* Ikonografia Depeszy (kodowniki/style, dyplomatyczny/przyklady/traktat.html): rysunki ręczne, viewBox 64, kolory
+   WYŁĄCZNIE klasami z tokenów palety, więc działają w obu motywach. Bez klasy atrament, .z złoto, .l lak, .g granat,
+   .cz cienka linia, .gr gruba, .zf/.af/.lf/.gf wypełnienia, .tlo złote tło, .kr przerywana. */
+svg.ry * { fill: none; stroke: var(--atrament); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+svg.ry .z { stroke: var(--zloto); }
+svg.ry .l { stroke: var(--lak); }
+svg.ry .g { stroke: var(--granat); }
+svg.ry .cz { stroke: var(--atrament-3); stroke-width: 1; }
+svg.ry .gr { stroke-width: 3; }
+svg.ry .zf { fill: var(--zloto); stroke: none; }
+svg.ry .af { fill: var(--atrament); stroke: none; }
+svg.ry .lf { fill: var(--lak); stroke: none; }
+svg.ry .gf { fill: var(--granat); stroke: none; }
+svg.ry .tlo { fill: var(--zloto-tlo); stroke: var(--zloto); }
+svg.ry .kr { stroke-dasharray: 3 4; }
+/* Medalion: krążek złotego tła w złotym pierścieniu, w środku kropkowana perforacja jak na brzegu pieczęci.
+   Rysunek stoi na arkuszu (.ark), drzewa na tle granatowym (.cf); .zc cienka złota linia, .ks kreska arkuszem na laku. */
+svg.ry .dysk { fill: var(--zloto-tlo); stroke: var(--zloto); stroke-width: 1.2; }
+svg.ry .kropki { stroke: var(--zloto); stroke-width: 1.1; stroke-dasharray: 0 3.2; }
+svg.ry .ark { fill: var(--arkusz); }
+svg.ry .cf { fill: var(--granat-tlo); }
+svg.ry .zc { stroke: var(--zloto); stroke-width: 1; }
+svg.ry .ks { stroke: var(--arkusz); stroke-width: 1.2; }
+.uslugi svg.ry.ik { float: left; width: 60px; height: 60px; margin: .1rem .8rem .3rem 0; }
+.uslugi section::after { content: ""; display: block; clear: both; }
+/* Medalion stoi obok etykiety i tytułu; akapit zaczyna się pod nim, bez wcięcia pierwszej linii. */
+.uslugi section p:not(.brew) { clear: left; }
+.stopka { margin-top: 1.4rem; padding-top: .6rem; border-top: 1px solid var(--linia); font-size: .85rem; color: var(--atrament-2); }
+.motyw { gap: .45rem; margin-left: .6rem; }
+.motyw svg { width: 15px; height: 15px; flex: none; }
+.motyw .slonce, :root[data-theme="dark"] .motyw .ksiezyc { display: none; }
+:root[data-theme="dark"] .motyw .slonce { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .motyw .ksiezyc { display: none; }
+  :root:not([data-theme="light"]) .motyw .slonce { display: block; }
+}
+
+/* Przejście motywu „Eclipse” z claude-telemetry (apps/frontend/src/styles/transitions.css): nowy motyw rozlewa się
+   z punktu kliknięcia jak plama oleju na papierze, kształt liczy skrypt niżej. */
+html.zmiana-motywu::view-transition-old(root),
+html.zmiana-motywu::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.zmiana-motywu::view-transition-old(root) { z-index: 0; }
+html.zmiana-motywu::view-transition-new(root) { z-index: 1; filter: drop-shadow(0 0 18px var(--blask)) drop-shadow(0 0 4px rgba(0, 0, 0, .18)); }
+
+@media (max-width: 640px) {
+  main { margin: 0; padding: 1rem; }
+  .pasek { flex-wrap: wrap; }
+  .pasek nav { flex-basis: 100%; order: 3; }
+  .pasek nav a { margin: 0 1rem 0 0; white-space: nowrap; }
+  h1 { font-size: 1.7rem; }
+  .naglowek { gap: 1rem; align-items: flex-start; }
+  .pieczec { width: 84px; height: 84px; }
+  .naglowek h1 { font-size: 2rem; }
+  .wstep { font-size: 1rem; }
+  .uslugi { grid-template-columns: 1fr; }
+  .do-zaplaty { flex-wrap: wrap; gap: .1rem .8rem; }
+  .do-zaplaty b { font-size: 1.35rem; overflow-wrap: anywhere; }
+}
+@media (max-width: 480px) {
+  .naglowek { flex-direction: column; gap: .6rem; }
+  .pieczec { width: 76px; height: 76px; }
+}
+@media (max-width: 400px) {
+  .motyw .napis { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .motyw { padding: 0 .65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,237 @@
+/* Styl „Depesza” dla podstron kodownik.co (/projekty/…). Tokeny 1:1 z public/index.html (tam źródło prawdy, tutaj kopia
+   pilnowana przez narzedzia/sprawdz.mjs: rozjazd palet = błąd). Komponenty traktatu z kodowniki/style
+   (dyplomatyczny/przyklady/traktat.html, „Wariant traktatowy”) na tych samych tokenach.
+   Dane tylko atramentem; złoto na linie, ramki, ozdobniki i pogrubione etykiety ≥ 11 px. */
+@font-face { font-family: "Cormorant Garamond"; src: url("/fonty/CormorantGaramond-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Charis SIL"; src: url("/fonty/CharisSIL-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Charis SIL"; src: url("/fonty/CharisSIL-Italic.ttf") format("truetype"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Charis SIL"; src: url("/fonty/CharisSIL-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Noto Sans"; src: url("/fonty/NotoSans-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --papier: #EEF0F4; --arkusz: #FFFFFF; --atrament: #161E33; --atrament-2: #47516A; --atrament-3: #757E93;
+  --linia: #DCE0E8; --zloto: #9A7428; --zloto-tlo: #F4ECD8; --lak: #8C1D2B; --granat: #1E2F5C; --granat-tlo: #E8ECF5;
+  --cien: rgba(22, 30, 51, .1); --blask: rgba(154, 116, 40, .45);
+  --ok: #2E6B3F; --ok-linia: #9CC5A8; --ok-tlo: #EEF6F0; --blad-linia: #D9A3AA; --blad-tlo: #FBEFF0; --toku-linia: #E3D2A6;
+  --kroj-tytul: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif;
+  --kroj-tekst: "Charis SIL", "Palatino Linotype", Palatino, Georgia, serif;
+  --kroj-etykieta: "Noto Sans", "Segoe UI", Arial, sans-serif;
+  --kroj-kod: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --papier: #1F1E1D; --arkusz: #2A2928; --atrament: #D3D0CB; --atrament-2: #ABA7A0; --atrament-3: #96928C;
+  --linia: #3B3A38; --zloto: #B39C72; --zloto-tlo: #33302A; --lak: #C4847E; --granat: #A8B0BA; --granat-tlo: #33353A;
+  --cien: rgba(0, 0, 0, .35); --blask: rgba(179, 156, 114, .4);
+  --ok: #86AD96; --ok-linia: #4E6B5A; --ok-tlo: #26302A; --blad-linia: #6E4744; --blad-tlo: #352827; --toku-linia: #5E5340;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --papier: #1F1E1D; --arkusz: #2A2928; --atrament: #D3D0CB; --atrament-2: #ABA7A0; --atrament-3: #96928C;
+    --linia: #3B3A38; --zloto: #B39C72; --zloto-tlo: #33302A; --lak: #C4847E; --granat: #A8B0BA; --granat-tlo: #33353A;
+    --cien: rgba(0, 0, 0, .35); --blask: rgba(179, 156, 114, .4);
+    --ok: #86AD96; --ok-linia: #4E6B5A; --ok-tlo: #26302A; --blad-linia: #6E4744; --blad-tlo: #352827; --toku-linia: #5E5340;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--papier); color: var(--atrament); font: 17px/1.62 var(--kroj-tekst); -webkit-text-size-adjust: 100%; }
+a { color: var(--granat); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--granat); outline-offset: 2px; }
+
+/* pasek strony i zakładki */
+.pasek { display: flex; align-items: center; gap: .6rem; padding: .6rem 1rem; background: var(--arkusz); border-bottom: 1px solid var(--zloto); }
+.pasek .znak { width: 28px; height: 28px; flex: none; background: var(--zloto); -webkit-mask: url("/znak.svg") center / contain no-repeat; mask: url("/znak.svg") center / contain no-repeat; }
+.pasek .nazwa { flex: 1; font: 500 1.35rem var(--kroj-tytul); color: var(--atrament); text-decoration: none; }
+.pasek nav a { font: 600 .72rem var(--kroj-etykieta); letter-spacing: .12em; text-transform: uppercase; color: var(--granat); text-decoration: none; margin-left: 1rem; }
+.pasek nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--zloto); padding-bottom: .15rem; }
+.zakladki { display: flex; flex-wrap: wrap; gap: 0 1.4rem; padding: 0 1rem; background: var(--arkusz); border-bottom: 1px solid var(--linia); font: 600 .68rem var(--kroj-etykieta); letter-spacing: .12em; text-transform: uppercase; }
+.zakladki a { display: block; padding: .55rem 0 .45rem; color: var(--atrament-2); text-decoration: none; border-bottom: 2px solid transparent; }
+.zakladki a:hover { color: var(--granat); }
+.zakladki a[aria-current] { color: var(--atrament); border-bottom-color: var(--zloto); }
+.zakladki .tytul { padding: .55rem 0 .45rem; color: var(--atrament-3); }
+button { display: inline-flex; align-items: center; height: 2.2rem; padding: 0 .95rem; font: 600 .72rem var(--kroj-etykieta); letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--granat); border-radius: 2px; background: var(--arkusz); color: var(--granat); cursor: pointer; white-space: nowrap; transition: background-color .15s, color .15s, transform .08s; }
+button:active { transform: translateY(1px); }
+.motyw { gap: .45rem; margin-left: .6rem; }
+.motyw svg { width: 15px; height: 15px; flex: none; }
+.motyw .slonce, :root[data-theme="dark"] .motyw .ksiezyc { display: none; }
+:root[data-theme="dark"] .motyw .slonce { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .motyw .ksiezyc { display: none; }
+  :root:not([data-theme="light"]) .motyw .slonce { display: block; }
+}
+html.zmiana-motywu::view-transition-old(root),
+html.zmiana-motywu::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.zmiana-motywu::view-transition-old(root) { z-index: 0; }
+html.zmiana-motywu::view-transition-new(root) { z-index: 1; filter: drop-shadow(0 0 18px var(--blask)) drop-shadow(0 0 4px rgba(0, 0, 0, .18)); }
+
+/* układ: arkusz pojedynczy (.arkusz) albo traktat z szyną spisu (.uklad) */
+.arkusz { max-width: 62rem; margin: 1rem auto; padding: 1.4rem 1.6rem 1.6rem; background: var(--arkusz); box-shadow: 0 1px 3px var(--cien); }
+.uklad { max-width: 78rem; margin: 1.2rem auto 3rem; padding: 0 1rem; display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.szyna { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; background: var(--arkusz); box-shadow: 0 1px 3px var(--cien); padding: 1rem .9rem; font: .8rem/1.4 var(--kroj-etykieta); }
+.szyna .brew { margin-bottom: .5rem; }
+.szyna ol { list-style: none; margin: 0; padding: 0; }
+.szyna ol ol { margin: .15rem 0 .5rem .7rem; padding-left: .5rem; border-left: 1px solid var(--linia); }
+.szyna a { display: block; color: var(--atrament-2); text-decoration: none; padding: .12rem 0; }
+.szyna > ol > li > a { color: var(--atrament); font-weight: 600; margin-top: .35rem; }
+.szyna a:hover, .szyna a.tu { color: var(--granat); }
+.szyna a.tu { box-shadow: inset 2px 0 0 var(--zloto); padding-left: .4rem; }
+.uklad > main { background: var(--arkusz); box-shadow: 0 1px 3px var(--cien); padding: 2.6rem 3rem 3rem; min-width: 0; }
+.tresc { max-width: 42rem; margin: 0 auto; }
+.spis-inline { display: none; margin: 1rem 0 1.6rem; padding: .7rem .9rem; border-top: 1px solid var(--zloto); border-bottom: 1px solid var(--linia); }
+.spis-inline ol { margin: .3rem 0 0; padding-left: 1.2rem; font: .9rem/1.6 var(--kroj-etykieta); }
+@media (max-width: 1080px) { .uklad { grid-template-columns: minmax(0, 1fr); } .szyna { display: none; } .spis-inline { display: block; } }
+
+/* nagłówki i tekst */
+.brew { font: 600 .7rem var(--kroj-etykieta); letter-spacing: .2em; text-transform: uppercase; color: var(--zloto); margin: 0; }
+h1 { font: 500 3rem/1.05 var(--kroj-tytul); font-variant-numeric: lining-nums; margin: .3rem 0 .4rem; letter-spacing: .01em; }
+.podtytul { font: italic 1.2rem/1.45 var(--kroj-tekst); color: var(--atrament-2); margin: 0 0 1.2rem; }
+h2 { font: 500 2.1rem/1.1 var(--kroj-tytul); margin: .3rem 0 .4rem; }
+h3 { font: 500 1.55rem/1.2 var(--kroj-tytul); margin: 2.4rem 0 .7rem; scroll-margin-top: 1rem; }
+h3 .par { display: block; font: 600 .7rem var(--kroj-etykieta); letter-spacing: .18em; text-transform: uppercase; color: var(--zloto); margin-bottom: .2rem; }
+h4 { font: 600 .74rem var(--kroj-etykieta); letter-spacing: .14em; text-transform: uppercase; color: var(--atrament-2); margin: 1.6rem 0 .4rem; }
+p { margin: 0 0 1rem; hyphens: auto; }
+p.lead::first-letter { float: left; font: 500 3.6rem/.8 var(--kroj-tytul); padding: .3rem .45rem 0 0; color: var(--atrament); }
+small, .podsumowanie { color: var(--atrament-2); }
+code { font: .86em var(--kroj-kod); background: var(--granat-tlo); padding: .05rem .3rem; border-radius: 2px; overflow-wrap: anywhere; }
+.motto { margin: 1.6rem 0 1.4rem; padding: .2rem 0 .2rem 1.1rem; border-left: 1px solid var(--zloto); font: italic 1.12rem/1.5 var(--kroj-tekst); color: var(--atrament-2); }
+.motto cite { display: block; font: 600 .66rem var(--kroj-etykieta); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--atrament-3); margin-top: .35rem; }
+.depesza { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1.1rem; margin: .6rem 0 1.4rem; font-size: .95rem; }
+.depesza dt { font: 600 .66rem var(--kroj-etykieta); letter-spacing: .12em; text-transform: uppercase; color: var(--atrament-3); padding-top: .28rem; }
+.depesza dd { margin: 0; }
+.front .plansza { display: block; width: 100%; height: auto; margin: 1.2rem 0 1.4rem; }
+
+/* księgi */
+.liber-glowa { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.3rem; align-items: center; margin: 3.6rem 0 1.2rem; padding: 1.4rem 0 1.2rem; border-top: 3px double var(--zloto); border-bottom: 1px solid var(--zloto); scroll-margin-top: 1rem; }
+.liber-glowa svg { width: 7.5rem; height: 7.5rem; }
+.liber-glowa .lat { font: italic 1.04rem/1.45 var(--kroj-tekst); color: var(--atrament-2); margin: .3rem 0 0; }
+.liber { scroll-margin-top: 1rem; }
+
+/* ramki: etykieta to span.et (złoty tekst tylko w etykiecie z krojem etykiety) */
+.nota, .umbra, .teza, .info { margin: 1.4rem 0; padding: .8rem 1rem .3rem; font-size: .95rem; }
+.nota { border-left: 3px solid var(--zloto); background: var(--zloto-tlo); }
+.info { border-left: 3px solid var(--granat); background: var(--granat-tlo); }
+.umbra { border-left: 3px solid var(--lak); background: var(--blad-tlo); }
+.et { display: block; letter-spacing: .16em; text-transform: uppercase; margin-bottom: .35rem; }
+.nota > .et, .teza > .et { font: 600 .7rem var(--kroj-etykieta); color: var(--zloto); }
+.umbra > .et { font: 600 .7rem var(--kroj-etykieta); color: var(--lak); }
+.info > .et, .propozycja > .et { font: 600 .7rem var(--kroj-etykieta); color: var(--granat); }
+.umbra ul, .nota ul, .info ul { margin: 0 0 .8rem; padding-left: 1.2rem; }
+.umbra li, .nota li, .info li { margin-bottom: .3rem; }
+.teza { border-top: 3px double var(--zloto); border-bottom: 1px solid var(--zloto); padding: .9rem .2rem .4rem; font-size: 1.04rem; margin: 2.4rem 0 1rem; }
+.wyrwa { margin: 2rem 0; padding: 1rem 0; border-top: 1px solid var(--zloto); border-bottom: 1px solid var(--zloto); text-align: center; font: italic 500 1.5rem/1.35 var(--kroj-tytul); color: var(--atrament); }
+.wyrwa cite { display: block; margin-top: .5rem; font: 600 .66rem var(--kroj-etykieta); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--atrament-3); }
+
+/* kafle liczb i złoty pas (jeden na stronę) */
+.kafle { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .9rem; margin: 1.6rem 0; }
+.kafle > div { border-top: 2px solid var(--zloto); padding-top: .45rem; }
+.kafle .k { display: block; font: 600 .64rem var(--kroj-etykieta); letter-spacing: .13em; text-transform: uppercase; color: var(--atrament-3); }
+.kafle .v { display: block; font: 500 1.9rem/1.15 var(--kroj-tytul); font-variant-numeric: lining-nums; color: var(--atrament); }
+.kafle .d { display: block; font-size: .85rem; line-height: 1.35; color: var(--atrament-2); }
+.zloty-pas { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; background: var(--zloto-tlo); border-top: 1px solid var(--zloto); border-bottom: 1px solid var(--zloto); padding: .6rem .8rem; margin: 1.4rem 0; }
+.zloty-pas span { font: 600 .7rem var(--kroj-etykieta); letter-spacing: .14em; text-transform: uppercase; color: var(--atrament-2); }
+.zloty-pas b { font: 600 1.7rem var(--kroj-tytul); color: var(--atrament); font-variant-numeric: lining-nums; }
+
+/* tabele */
+.tabwrap { overflow-x: auto; margin: 1.2rem 0 1.4rem; }
+table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+caption { caption-side: top; text-align: left; font: 600 .7rem var(--kroj-etykieta); letter-spacing: .14em; text-transform: uppercase; color: var(--zloto); padding-bottom: .4rem; }
+th { font: 600 .66rem var(--kroj-etykieta); letter-spacing: .12em; text-transform: uppercase; color: var(--atrament-3); text-align: left; border-bottom: 1px solid var(--zloto); padding: .35rem .6rem .35rem .3rem; white-space: nowrap; }
+td { border-bottom: 1px solid var(--linia); padding: .5rem .6rem .5rem .3rem; vertical-align: top; font-variant-numeric: tabular-nums; }
+td.nm { font-weight: 700; }
+/* Tabela szeroka (pomiary, dyrektywy): na telefonie przewija się w swojej ramce zamiast łamać kod po znaku. */
+table.szeroka { min-width: 36rem; }
+table.szeroka code { overflow-wrap: normal; white-space: nowrap; }
+td.w { color: var(--atrament-2); font-size: .88rem; }
+td.ico { width: 3rem; }
+td.ico svg { width: 2.6rem; height: 2.6rem; display: block; }
+.stan { font: 600 .62rem var(--kroj-etykieta); letter-spacing: .1em; text-transform: uppercase; padding: .1rem .45rem; border: 1px solid var(--linia); color: var(--atrament-2); white-space: nowrap; }
+.stan-ok { color: var(--ok); border-color: var(--ok-linia); background: var(--ok-tlo); }
+.stan-toku { color: var(--atrament); border-color: var(--toku-linia); background: var(--zloto-tlo); }
+.stan-lak { color: var(--lak); border-color: var(--blad-linia); background: var(--blad-tlo); }
+
+/* ikonografia: rysunki ręczne, kolor wyłącznie klasami z tokenów */
+.ikony { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.6rem, 1fr)); gap: 1rem .9rem; margin: 1.8rem 0; padding: 1rem 0; border-top: 1px solid var(--linia); border-bottom: 1px solid var(--linia); }
+.ik { margin: 0; text-align: center; }
+.ik svg { width: 3.6rem; height: 3.6rem; display: block; margin: 0 auto .35rem; }
+.ik figcaption { font-size: .8rem; line-height: 1.35; color: var(--atrament-2); }
+.ik figcaption b { display: block; font: 600 .64rem var(--kroj-etykieta); letter-spacing: .12em; text-transform: uppercase; color: var(--atrament); margin-bottom: .15rem; }
+svg.ry * { fill: none; stroke: var(--atrament); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+svg.ry .z { stroke: var(--zloto); }
+svg.ry .l { stroke: var(--lak); }
+svg.ry .g { stroke: var(--granat); }
+svg.ry .cz { stroke: var(--atrament-3); stroke-width: 1; }
+svg.ry .gr { stroke-width: 3; }
+svg.ry .zf { fill: var(--zloto); stroke: none; }
+svg.ry .af { fill: var(--atrament); stroke: none; }
+svg.ry .lf { fill: var(--lak); stroke: none; }
+svg.ry .gf { fill: var(--granat); stroke: none; }
+svg.ry .tlo { fill: var(--zloto-tlo); stroke: var(--zloto); }
+svg.ry .kr { stroke-dasharray: 3 4; }
+svg.ry .dysk { fill: var(--zloto-tlo); stroke: var(--zloto); stroke-width: 1.2; }
+svg.ry .kropki { stroke: var(--zloto); stroke-width: 1.1; stroke-dasharray: 0 3.2; }
+svg.ry .ark { fill: var(--arkusz); }
+svg.ry .cf { fill: var(--granat-tlo); }
+svg.ry .zc { stroke: var(--zloto); stroke-width: 1; }
+svg.ry .ks { stroke: var(--arkusz); stroke-width: 1.2; }
+svg.ry text { fill: var(--atrament-2); stroke: none; font: 600 9px var(--kroj-etykieta); letter-spacing: .08em; text-transform: uppercase; }
+svg.ry text.t { fill: var(--atrament); }
+
+/* schematy (szerokie rysunki w tekście): przewijają się w swojej ramce, nie strona */
+.schemat { margin: 1.8rem 0; }
+.schemat .wk-wrap { overflow-x: auto; }
+.schemat svg { display: block; width: 100%; height: auto; min-width: 560px; }
+.schemat figcaption { font-size: .85rem; color: var(--atrament-2); margin-top: .5rem; padding-top: .45rem; border-top: 1px solid var(--linia); }
+.schemat figcaption b { font: 600 .66rem var(--kroj-etykieta); letter-spacing: .13em; text-transform: uppercase; color: var(--atrament); margin-right: .4rem; }
+.zrzut { margin: 1.4rem 0; }
+.zrzut img { display: block; width: 100%; height: auto; border: 1px solid var(--linia); box-shadow: 0 1px 3px var(--cien); }
+.zrzut figcaption { font-size: .85rem; color: var(--atrament-2); margin-top: .35rem; }
+
+/* karty projektów (zakładka /projekty/) */
+.karty { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 2rem; }
+.karty section { border-top: 1px solid var(--linia); padding-top: .6rem; }
+.karty section::after { content: ""; display: block; clear: both; }
+.karty svg.ry.ik { float: left; width: 60px; height: 60px; margin: .1rem .8rem .3rem 0; }
+.karty h3 { font-size: 1.3rem; margin: .2rem 0 .35rem; }
+.karty p:not(.brew) { clear: left; margin: 0 0 .5rem; font-size: .97rem; }
+.karty .dalej { font: 600 .68rem var(--kroj-etykieta); letter-spacing: .12em; text-transform: uppercase; }
+.karty .glowna { grid-column: 1 / -1; border-top: 3px double var(--zloto); padding-top: 1rem; }
+.karty .glowna h3 { font-size: 1.7rem; }
+
+/* koda z pieczęcią lakową */
+.stopka { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.2rem; align-items: center; margin-top: 2.6rem; padding-top: 1.2rem; border-top: 3px double var(--zloto); font-size: .9rem; color: var(--atrament-2); }
+.stopka.prosta { display: block; border-top-width: 1px; border-top-style: solid; border-top-color: var(--linia); padding-top: .6rem; margin-top: 1.4rem; font-size: .85rem; }
+.lakowa { width: 6.5rem; height: 6.5rem; }
+.lakowa .lak { fill: var(--lak); }
+.lakowa .lak-r { fill: none; stroke: var(--arkusz); stroke-width: 1.2; opacity: .75; }
+.lakowa text { fill: var(--arkusz); font: 500 22px var(--kroj-tytul); letter-spacing: .08em; }
+
+@media (max-width: 640px) {
+  .pasek { flex-wrap: wrap; }
+  .pasek nav { flex-basis: 100%; order: 3; }
+  .pasek nav a { margin: 0 1rem 0 0; white-space: nowrap; }
+  .uklad { margin: 0; padding: 0; }
+  .uklad > main, .arkusz { margin: 0; padding: 1.3rem 1rem 2rem; box-shadow: none; }
+  body { font-size: 16.5px; }
+  h1 { font-size: 2.3rem; } h2 { font-size: 1.7rem; }
+  .liber-glowa { grid-template-columns: 4.6rem minmax(0, 1fr); gap: .9rem; }
+  .liber-glowa svg { width: 4.6rem; height: 4.6rem; }
+  .karty { grid-template-columns: 1fr; }
+  .depesza { grid-template-columns: 1fr; gap: 0; }
+  .depesza dd { margin-bottom: .4rem; }
+  .stopka { grid-template-columns: 4.5rem minmax(0, 1fr); }
+  .lakowa { width: 4.5rem; height: 4.5rem; }
+}
+@media (max-width: 400px) {
+  .motyw .napis { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .motyw { padding: 0 .65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print { .szyna, .motyw, .pasek nav, .zakladki { display: none; } .uklad { display: block; } main { box-shadow: none; } }
